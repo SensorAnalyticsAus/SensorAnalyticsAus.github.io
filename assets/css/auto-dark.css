@@ -1,0 +1,28 @@
+/* 1. Tell the browser the page supports both themes (updates scrollbars & inputs) */
+:root {
+	  color-scheme: light dark;
+	    --bg-color: #ffffff;
+	      --text-color: #1a1a1a;
+	        --card-bg: #f4f4f5;
+	}
+
+	/* 2. Override variables when the user's OS is in dark mode */
+	@media (prefers-color-scheme: dark) {
+		  :root {
+			      --bg-color: #121212;
+			          --text-color: #e4e4e7;
+				      --card-bg: #1e1e1e;
+				        }
+				}
+
+				/* 3. Apply the variables to your elements */
+				body {
+					  background-color: var(--bg-color);
+					    color: var(--text-color);
+					      transition: background-color 0.2s, color 0.2s;
+				      }
+
+				      .card {
+					        background-color: var(--card-bg);
+					}
+
